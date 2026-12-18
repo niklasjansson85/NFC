@@ -10,40 +10,73 @@
       background: #fdf6e9;
       color: #3a322d;
       text-align: center;
-      padding: 40px 20px;
+      padding: 24px 16px 40px;
       margin: 0;
     }
     .kort {
-      max-width: 420px;
+      max-width: 440px;
       margin: 0 auto;
       background: #fffaf0;
       border: 3px solid #eadbc2;
       border-radius: 24px;
-      padding: 32px 20px;
+      padding: 26px 18px;
       box-shadow: 0 10px 25px rgba(82, 62, 42, 0.1);
     }
     h1 {
       color: #e26d5c;
-      margin: 0 0 8px;
+      margin: 0 0 6px;
+      font-size: 1.8rem;
     }
     .titel {
-      font-size: 1.2rem;
+      font-size: 1.1rem;
       font-weight: bold;
-      margin: 16px 0 24px;
+      margin: 10px 0 18px;
+      color: #6b5e54;
     }
     button {
       background: #e26d5c;
       color: #ffffff;
       border: none;
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       font-weight: bold;
-      padding: 16px 32px;
+      padding: 14px 30px;
       border-radius: 999px;
       cursor: pointer;
+      box-shadow: 0 6px 14px rgba(226, 109, 92, 0.28);
     }
     audio {
       width: 100%;
+      margin-top: 16px;
+    }
+    .karaoke {
       margin-top: 20px;
+      background: #fdf6e9;
+      border: 2px dashed #decbb0;
+      border-radius: 18px;
+      padding: 18px 14px;
+      max-height: 290px;
+      overflow-y: auto;
+      scroll-behavior: smooth;
+    }
+    .rad {
+      margin: 10px 0;
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 1.02rem;
+      line-height: 1.4;
+      color: #9a8c80;
+      transition: all 0.25s ease;
+      cursor: pointer;
+    }
+    .rad.aktiv {
+      background: #fce4dc;
+      color: #c94e3d;
+      font-weight: 700;
+      font-size: 1.14rem;
+      transform: scale(1.03);
+    }
+    .rad.sjungen {
+      color: #5c5047;
     }
   </style>
 </head>
@@ -53,18 +86,109 @@
     <div class="titel">🎵 Hela livet i ett slag</div>
     <button id="playBtn" type="button">▶ Spela låten</button>
     <audio id="audio" controls src="ove-69.mp3"></audio>
+
+    <div class="karaoke" id="karaoke"></div>
   </div>
 
   <script>
+    // Varje rad har: [tid i sekunder, "textrad"]
+    const lyrics = [
+      [0.0, "Ooh ja ja ja"],
+      [7.5, "Vi firar dig ikväll"],
+
+      [15.5, "Dagen skiner vackert runt omkring oss"],
+      [19.4, "Alla hjärtan slår i samma takt"],
+      [23.2, "Ingen skugga kan någonsin nå oss"],
+      [27.1, "När din trygga värme är vakt"],
+      [31.0, "Många år har flugit lätt förbi"],
+      [34.9, "Fulla utav glädje och skratt"],
+      [38.7, "Livet blev en vacker melodi"],
+      [42.6, "Med dig här i dag och i natt"],
+
+      [46.5, "Ove du sprider ett ljus"],
+      [50.4, "Glädje i hela vårt hus"],
+      [54.2, "Sextionio år av magi"],
+      [58.1, "Bästa som kan bli"],
+      [62.0, "Inez och Elin ler här"],
+      [65.8, "För du är så kär"],
+      [69.7, "Doris viftar på sin svans"],
+      [73.5, "Bättre vän det inte fanns"],
+
+      [77.4, "Elin ser dig leka med den lilla"],
+      [81.3, "Ögonblick som aldrig suddas ut"],
+      [85.2, "Stunden får oss att stå helt stilla"],
+      [89.0, "Kärlek som tar aldrig slut"],
+      [92.9, "Inez vet hur mycket du betyder"],
+      [96.8, "Varje dag är fylld av solsken nu"],
+      [100.6, "Tacksamheten genom luften sjuder"],
+      [104.5, "Bästa pappa och morfar är du"],
+
+      [108.4, "Ove du sprider ett ljus"],
+      [112.3, "Glädje i hela vårt hus"],
+      [116.1, "Sextionio år av magi"],
+      [120.0, "Bästa som kan bli"],
+      [123.9, "Inez och Elin ler här"],
+      [127.7, "För du är så kär"],
+      [131.6, "Doris viftar på sin svans"],
+      [135.4, "Bättre vän det inte fanns"],
+
+      [139.3, "🎶 (Instrumentalt parti) 🎶"],
+
+      [154.8, "Sextionio år i dag"],
+      [158.7, "Hela livet i ett slag"],
+      [162.5, "Ove vi älskar dig så"],
+      [166.4, "Nu ska vi tillsammans gå"],
+      [170.3, "Sextionio år i dag"],
+      [174.1, "Du gör hela hjärtat glad"]
+    ];
+
     const audio = document.getElementById("audio");
     const btn = document.getElementById("playBtn");
+    const box = document.getElementById("karaoke");
+
+    // Skapa alla textrader på sidan
+    const rowEls = lyrics.map(([time, text]) => {
+      const p = document.createElement("div");
+      p.className = "rad";
+      p.textContent = text;
+      p.addEventListener("click", () => {
+        audio.currentTime = time;
+        audio.play();
+      });
+      box.appendChild(p);
+      return p;
+    });
+
+    let activeIndex = -1;
+
+    function updateKaraoke() {
+      const t = audio.currentTime;
+      let newIndex = -1;
+      for (let i = 0; i < lyrics.length; i++) {
+        if (t >= lyrics[i][0]) newIndex = i;
+        else break;
+      }
+
+      if (newIndex !== activeIndex) {
+        activeIndex = newIndex;
+        rowEls.forEach((el, i) => {
+          el.classList.toggle("aktiv", i === activeIndex);
+          el.classList.toggle("sjungen", i < activeIndex);
+        });
+        if (activeIndex >= 0) {
+          const activeEl = rowEls[activeIndex];
+          const top = activeEl.offsetTop - box.offsetTop - (box.clientHeight / 2) + (activeEl.clientHeight / 2);
+          box.scrollTo({ top, behavior: "smooth" });
+        }
+      }
+    }
+
+    audio.addEventListener("timeupdate", updateKaraoke);
+    audio.addEventListener("seeked", updateKaraoke);
 
     btn.addEventListener("click", () => {
-      if (audio.paused) {
-        audio.play();
-      } else {
-        audio.pause();
-      }
+      if (audio.paused) audio.play();
+      else audio.pause();
     });
 
     audio.addEventListener("play", () => {
