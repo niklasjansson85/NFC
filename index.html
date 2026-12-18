@@ -1,133 +1,79 @@
 <!DOCTYPE html>
 <html lang="sv">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Grattis på 69-årsdagen Ove!</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grattis Ove 69 år!</title>
   <style>
-    :root {
-      --bg: #fdf6e9;
-      --paper: #fffaf0;
-      --ink: #3a322d;
-      --coral: #e26d5c;
-      --yellow: #f2be4f;
-      --teal: #6ba59c;
-      --blue: #6aa2c8;
-      --purple: #b48cc2;
-      --border: #eadbc2;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
     body {
-      font-family: "Trebuchet MS", "Segoe UI", system-ui, -apple-system, sans-serif;
-      background:
-        radial-gradient(circle at 12% 10%, rgba(242, 190, 79, 0.22), transparent 34%),
-        radial-gradient(circle at 88% 12%, rgba(106, 162, 200, 0.22), transparent 36%),
-        radial-gradient(circle at 15% 88%, rgba(107, 165, 156, 0.2), transparent 35%),
-        radial-gradient(circle at 85% 90%, rgba(226, 109, 92, 0.18), transparent 35%),
-        var(--bg);
-      color: var(--ink);
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      padding: 24px 16px 48px;
-      overflow-x: hidden;
-    }
-
-    .card {
-      width: 100%;
-      max-width: 480px;
-      background: var(--paper);
-      border: 3px solid var(--border);
-      border-radius: 26px;
-      padding: 24px 20px 28px;
-      box-shadow: 0 14px 35px rgba(82, 62, 42, 0.12);
-      text-align: center;
-      position: relative;
-      z-index: 2;
-    }
-
-    .bunting {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .flag {
-      width: 0;
-      height: 0;
-      border-left: 11px solid transparent;
-      border-right: 11px solid transparent;
-      border-top: 18px solid var(--coral);
-    }
-    .flag:nth-child(2) { border-top-color: var(--yellow); }
-    .flag:nth-child(3) { border-top-color: var(--teal); }
-    .flag:nth-child(4) { border-top-color: var(--blue); }
-    .flag:nth-child(5) { border-top-color: var(--purple); }
-    .flag:nth-child(6) { border-top-color: var(--coral); }
-    .flag:nth-child(7) { border-top-color: var(--yellow); }
-
-    h1 {
-      font-size: 2rem;
-      line-height: 1.15;
-      color: var(--coral);
-      letter-spacing: 0.3px;
-      margin-bottom: 6px;
-      text-shadow: 0 2px 0 rgba(242, 190, 79, 0.35);
-    }
-
-    .subtitle {
-      font-size: 1rem;
-      color: #6b5e54;
-      margin-bottom: 18px;
-    }
-
-    .photo-frame {
-      background: #fff;
-      padding: 8px;
-      border-radius: 18px;
-      border: 2px solid var(--border);
-      box-shadow: 0 6px 18px rgba(82, 62, 42, 0.08);
-      margin-bottom: 20px;
-    }
-
-    .photo-frame img {
-      width: 100%;
-      height: auto;
-      display: block;
-      border-radius: 12px;
-    }
-
-    .player-box {
+      font-family: system-ui, sans-serif;
       background: #fdf6e9;
-      border: 2px dashed #decbb0;
-      border-radius: 18px;
-      padding: 18px 14px;
-      margin-bottom: 18px;
+      color: #3a322d;
+      text-align: center;
+      padding: 40px 20px;
+      margin: 0;
     }
-
-    .song-title {
-      font-weight: 700;
-      font-size: 1.08rem;
-      margin-bottom: 12px;
-      color: var(--ink);
+    .kort {
+      max-width: 420px;
+      margin: 0 auto;
+      background: #fffaf0;
+      border: 3px solid #eadbc2;
+      border-radius: 24px;
+      padding: 32px 20px;
+      box-shadow: 0 10px 25px rgba(82, 62, 42, 0.1);
     }
-
-    .play-btn {
-      appearance: none;
+    h1 {
+      color: #e26d5c;
+      margin: 0 0 8px;
+    }
+    .titel {
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin: 16px 0 24px;
+    }
+    button {
+      background: #e26d5c;
+      color: #ffffff;
       border: none;
-      background: linear-gradient(135deg, var(--coral), #eb8955);
-      color: #fff;
-      font-size: 1.15rem;
-      font-weight: 700;
-      padding: 15px 28px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      padding: 16px 32px;
       border-radius: 999px;
       cursor: pointer;
-      box-shadow: 0 8px 18px rgba(226, 109, 92, 0.32);
-      transition: transform 0.15s ease, box
+    }
+    audio {
+      width: 100%;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="kort">
+    <h1>Grattis på 69-årsdagen Ove!</h1>
+    <div class="titel">🎵 Hela livet i ett slag</div>
+    <button id="playBtn" type="button">▶ Spela låten</button>
+    <audio id="audio" controls src="ove-69.mp3"></audio>
+  </div>
+
+  <script>
+    const audio = document.getElementById("audio");
+    const btn = document.getElementById("playBtn");
+
+    btn.addEventListener("click", () => {
+      if (audio.paused) {
+        audio.play();
+      } else {
+        audio.pause();
+      }
+    });
+
+    audio.addEventListener("play", () => {
+      btn.textContent = "❚❚ Pausa låten";
+    });
+
+    audio.addEventListener("pause", () => {
+      btn.textContent = "▶ Spela låten";
+    });
+  </script>
+</body>
+</html>
